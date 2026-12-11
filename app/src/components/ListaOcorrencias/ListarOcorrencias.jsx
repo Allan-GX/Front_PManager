@@ -22,6 +22,12 @@ const ListarOcorrencias = ({ onVoltar, onEditar }) => {
         return `${dia}/${mes}/${ano}`;
     };
 
+    const formatarCPF = (cpf) => {
+        if (!cpf) return '';
+        const v = String(cpf).replace(/\D/g, '').slice(0, 11);
+        return v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+    };
+
     useEffect(() => {
         buscarOcorrencias();
     }, []);
@@ -59,17 +65,24 @@ const ListarOcorrencias = ({ onVoltar, onEditar }) => {
                             <tbody>
                                 {ocorrencias.length > 0 ? (
                                     ocorrencias.map((oc) => (
-                                        <tr key={oc.id}>
+                                        <tr
+                                            key={oc.id}
+                                            className="linha-clicavel"
+                                            onClick={() => onEditar && onEditar(oc.id)}
+                                        >
                                             <td className="fw-semibold">#{oc.id}</td>
                                             <td>{formatarData(oc.data_registro)}</td>
                                             <td>{oc.tipo_crime}</td>
-                                            <td>{oc.cpf_vitima}</td>
+                                            <td>{formatarCPF(oc.cpf_vitima)}</td>
                                             <td>{oc.uf} - {oc.cidade}</td>
                                             <td className="text-center">
                                                 <button
                                                     type="button"
                                                     className="btn-editar"
-                                                    onClick={() => onEditar && onEditar(oc.id)}
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        onEditar && onEditar(oc.id);
+                                                    }}
                                                 >
                                                     Editar
                                                 </button>

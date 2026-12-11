@@ -25,16 +25,26 @@ const EditarOcorrencia = ({ ocorrenciaId, onVoltar, onSalvo }) => {
     }, [ocorrenciaId]);
 
     const salvarAlteracoes = async (dadosAtualizados) => {
-        const requestAPI = await axios.put(
-            `http://localhost:5000/api/upd_ocorrencia/${ocorrenciaId}`,
-            dadosAtualizados,
-            { withCredentials: true }
-        );
+        try {
+            const requestAPI = await axios.put(
+                `http://localhost:5000/api/upd_ocorrencia/${ocorrenciaId}`,
+                dadosAtualizados,
+                { withCredentials: true }
+            );
 
-        alert('Ocorrência atualizada com sucesso!');
+            if (requestAPI.data && requestAPI.data.sucesso === false) {
+                alert(requestAPI.data.mensagem || 'Não foi possível atualizar a ocorrência.');
+                return;
+            }
 
-        if (onSalvo) {
-            onSalvo(requestAPI.data);
+            alert('Ocorrência atualizada com sucesso!');
+
+            if (onSalvo) {
+                onSalvo(requestAPI.data);
+            }
+        } catch (error) {
+            const mensagemBackend = error.response && error.response.data && error.response.data.mensagem;
+            alert(mensagemBackend || 'Erro ao atualizar a ocorrência.');
         }
     };
 

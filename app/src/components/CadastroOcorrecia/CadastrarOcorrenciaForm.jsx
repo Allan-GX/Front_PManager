@@ -44,6 +44,12 @@ const CadastrarOcorrenciaForm = ({ onOcorrenciaCriada }) => {
     const cadastrarOcorrencia = async (e) => {
         e.preventDefault();
 
+        const cpfVitimaLimpo = cpfVitima.replace(/\D/g, '');
+        if (cpfVitimaLimpo.length !== 11) {
+            alert('CPF da vítima inválido ou incompleto.');
+            return;
+        }
+
         const requestAPI = await axios.post(
             'http://localhost:5000/api/cad_ocorrencia',
             {
@@ -56,6 +62,11 @@ const CadastrarOcorrenciaForm = ({ onOcorrenciaCriada }) => {
             },
             { withCredentials: true }
         );
+
+        if (requestAPI.data.sucesso === false || requestAPI.data.sucess === false) {
+            alert(requestAPI.data.mensagem || 'Não foi possível cadastrar a ocorrência. Verifique o CPF informado.');
+            return;
+        }
 
         alert('Ocorrência cadastrada com sucesso!');
 

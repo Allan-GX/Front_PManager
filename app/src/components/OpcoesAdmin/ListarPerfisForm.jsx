@@ -1,4 +1,11 @@
 const ListarPerfisForm = ({ policiais, onVerPerfil }) => {
+    
+    const formatarCPF = (cpf) => {
+        if (!cpf) return '';
+        const v = String(cpf).replace(/\D/g, '').slice(0, 11);
+        return v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+    };
+    
     return (
         <div className="perfis-table-wrap">
             <table className="perfis-table">
@@ -22,7 +29,7 @@ const ListarPerfisForm = ({ policiais, onVerPerfil }) => {
                             >
                                 <td className="col-matricula">#POL-{p.id}</td>
                                 <td>{p.nome_completo}</td>
-                                <td>{p.cpf}</td>
+                                <td>{formatarCPF(p.cpf)}</td>
                                 <td>{p.cargo}</td>
                                 <td>{p.zona}</td>
                                 <td

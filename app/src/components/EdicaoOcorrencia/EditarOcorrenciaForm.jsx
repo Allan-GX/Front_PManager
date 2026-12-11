@@ -31,15 +31,19 @@ const EditarOcorrenciaForm = ({ ocorrencia, tipos, statusList, onSalvar }) => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
+        const cpfVitimaLimpo = cpfVitima.replace(/\D/g, '');
+        if (cpfVitimaLimpo.length !== 11) {
+            alert('CPF da vítima inválido ou incompleto.');
+            return;
+        }
+
         onSalvar({
             cidade,
             tipo_crime: tipoCrime,
             cpf_vitima: cpfVitima,
             conteudo,
             status
-            
         });
-
     };
 
     if (!ocorrencia) return null;
