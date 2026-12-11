@@ -7,6 +7,7 @@ import CadastrarOcorrencia from './components/CadastroOcorrecia/CadastrarOcorren
 import ListarOcorrencias from './components/ListaOcorrencias/ListarOcorrencias'
 import ListarFichas from './components/ListaFichas/ListarFichas'
 import EditarOcorrencia from './components/EdicaoOcorrencia/EditarOcorrencia'
+import VerFichaCriminal from './components/FichaCriminal/VerFichaCriminal'
 
 function App() {
     const [tela, setTela] = useState('login');
@@ -101,9 +102,10 @@ function App() {
             )}
 
             {tela === 'ver-ficha' && (
-                <VerFicha
+                <VerFichaCriminal
                     fichaCpf={fichaCpf}
                     onVoltar={() => setTela('fichas-criminais')}
+                    onVerOcorrencia={AbrirOcorrencia}
                 />
             )}
         </>
