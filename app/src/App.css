@@ -822,3 +822,130 @@ body {
         padding: 18px;
     }
 }
+
+.editar-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.editar-container {
+    width: 100%;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.form-card {
+    width: 100%;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    box-sizing: border-box;
+}
+
+.editar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.editar-title {
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.editar-subtitle {
+    color: #6c757d;
+    margin: 0 0 24px 0;
+    font-size: 0.95rem;
+}
+
+.status-badge {
+    background-color: #e9ecef;
+    color: #212529;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+}
+
+.readonly-box {
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 24px;
+}
+
+.auditoria-grid {
+    display: grid;
+    grid-template-columns: 3fr 5fr 4fr;
+    gap: 14px;
+}
+
+.auditoria-full {
+    grid-column: 1 / -1;
+    border-top: 1px solid #ced4da;
+    padding-top: 10px;
+    margin-top: 2px;
+}
+
+.auditoria-label {
+    display: block;
+    color: #6c757d;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+.auditoria-valor {
+    font-weight: 700;
+    color: #212529;
+    font-size: 0.95rem;
+}
+
+.auditoria-obs {
+    color: #495057;
+    font-size: 0.85rem;
+}
+
+.editar-ocorrencia-form .form-group {
+    margin-bottom: 18px;
+}
+
+.editar-ocorrencia-form .form-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    color: #212529;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.editar-ocorrencia-form .form-textarea:focus {
+    outline: none;
+    border-color: #A31D1D;
+    box-shadow: 0 0 0 0.2rem rgba(163, 29, 29, 0.25);
+}
+
+@media (max-width: 768px) {
+    .auditoria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}

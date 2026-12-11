@@ -6,6 +6,7 @@ import HomeAdmin from './components/Home/HomeAdmin'
 import CadastrarOcorrencia from './components/CadastroOcorrecia/CadastrarOcorrencia'
 import ListarOcorrencias from './components/ListaOcorrencias/ListarOcorrencias'
 import ListarFichas from './components/ListaFichas/ListarFichas'
+import EditarOcorrencia from './components/EdicaoOcorrencia/EditarOcorrencia'
 
 function App() {
     const [tela, setTela] = useState('login');
@@ -87,6 +88,7 @@ function App() {
             {tela === 'editar-ocorrencia' && (
                 <EditarOcorrencia
                     ocorrenciaId={ocorrenciaId}
+                    onSalvo={() => setTela('ver-ocorrencias')}
                     onVoltar={() => setTela('ver-ocorrencias')}
                 />
             )}
