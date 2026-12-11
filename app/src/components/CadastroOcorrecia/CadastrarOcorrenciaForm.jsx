@@ -15,12 +15,12 @@ const CadastrarOcorrenciaForm = ({ onOcorrenciaCriada }) => {
 
     useEffect(() => {
         const buscarDadosIniciais = async () => {
-            const requestAPI = await axios.get('http://localhost:5000/api/admin/upd_estados', {
+            const requestAPI = await axios.get('http://localhost:5000/api/cad_ocorrencia', {
                 withCredentials: true
             });
 
-            setTipos(requestAPI.data.tipos_crime);
-            setStatusList(requestAPI.data.lista_status);
+            setTipos(requestAPI.data.tipos);
+            setStatusList(requestAPI.data.status_list);
         };
 
         buscarDadosIniciais();
@@ -48,9 +48,9 @@ const CadastrarOcorrenciaForm = ({ onOcorrenciaCriada }) => {
             'http://localhost:5000/api/cad_ocorrencia',
             {
                 cidade: cidade,
-                tipo_crime: tipoCrime,
-                status: status,
-                cpf_vitima: cpfVitima,
+                tipo: tipoCrime,
+                estado_id: status,
+                cpf: cpfVitima,
                 conteudo: conteudo,
                 suspeitos: suspeitos
             },
