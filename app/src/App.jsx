@@ -4,10 +4,12 @@ import Login from './components/Login/Login'
 import Home from './components/Home/Home'
 import HomeAdmin from './components/Home/HomeAdmin'
 import CadastrarOcorrencia from './components/CadastroOcorrecia/CadastrarOcorrencia'
+import ListarOcorrencias from './components/ListaOcorrencias/ListarOcorrencias'
 
 function App() {
-const [tela, setTela] = useState('login');
+    const [tela, setTela] = useState('login');
     const [usuario, setUsuario] = useState(null);
+    const [ocorrenciaId, setOcorrenciaId] = useState(null);
 
     const handleLoginSuccess = (dadosUsuario) => {
         setUsuario(dadosUsuario.user);
@@ -31,6 +33,13 @@ const [tela, setTela] = useState('login');
             setTela('home');
         }
     };
+
+    const AbrirOcorrencia = (id) => {
+        setOcorrenciaId(id);
+        setTela('editar-ocorrencia')
+    }
+
+
 
     return (
         <>
@@ -58,6 +67,20 @@ const [tela, setTela] = useState('login');
                 <CadastrarOcorrencia
                     onVoltar={voltarParaInicio}
                     onOcorrenciaCriada={voltarParaInicio}
+                />
+            )}
+
+            {tela === 'ver-ocorrencias' && (
+                <ListarOcorrencias
+                    onVoltar={voltarParaInicio}
+                    onEditar={AbrirOcorrencia}
+                />
+            )}
+
+            {tela === 'editar-ocorrencia' && (
+                <EditarOcorrencia
+                    ocorrenciaId={ocorrenciaId}
+                    onVoltar={() => setTela('ver-ocorrencias')}
                 />
             )}
         </>
