@@ -13,11 +13,13 @@ import OpcoesAdmin from './components/OpcoesAdmin/OpcoesAdmin'
 import CadastrarPolicial from './components/OpcoesAdmin/CadastrarPolicial'
 import EditarParametros from './components/OpcoesAdmin/EditarParametros'
 import ListarPerfis from './components/OpcoesAdmin/ListarPerfis'
+import AtualizarPolicial from './components/OpcoesAdmin/AtualizarPolicial'
 
 function App() {
     const [tela, setTela] = useState('login');
     const [usuario, setUsuario] = useState(null);
     const [ocorrenciaId, setOcorrenciaId] = useState(null);
+    const [perfilId, setPerfilId] = useState(null);
     const [fichaCpf, setFichaCpf] = useState(null);
 
     const handleLoginSuccess = (dadosUsuario) => {
@@ -149,7 +151,15 @@ function App() {
                         setTela('upd-policial');
                     }}
                 />
-)}
+            )}
+
+            {tela === 'upd-policial' && (
+                <AtualizarPolicial
+                    perfilId={perfilId}
+                    onVoltar={() => setTela('ver-perfis')}
+                    onSalvo={() => setTela('ver-perfis')}
+                />
+            )}
         </>
     );
 };
