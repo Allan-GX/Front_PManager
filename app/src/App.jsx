@@ -11,6 +11,8 @@ import VerFichaCriminal from './components/FichaCriminal/VerFichaCriminal'
 import JustificarFalta from './components/Faltas/JustificarFalta'
 import OpcoesAdmin from './components/OpcoesAdmin/OpcoesAdmin'
 import CadastrarPolicial from './components/OpcoesAdmin/CadastrarPolicial'
+import EditarParametros from './components/OpcoesAdmin/EditarParametros'
+import ListarPerfis from './components/OpcoesAdmin/ListarPerfis'
 
 function App() {
     const [tela, setTela] = useState('login');
@@ -132,6 +134,22 @@ function App() {
                     onCadastrado={() => setTela('hub-admin')}
                 />
             )}
+
+            {tela === 'editar-parametros' && (
+                <EditarParametros
+                    onVoltar={() => setTela('hub-admin')}
+                />
+            )}
+
+            {tela === 'ver-perfis' && (
+                <ListarPerfis
+                    onVoltar={() => setTela('hub-admin')}
+                    onVerPerfil={(id) => {
+                        setPerfilId(id);
+                        setTela('upd-policial');
+                    }}
+                />
+)}
         </>
     );
 };
