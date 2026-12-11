@@ -1357,3 +1357,658 @@ body {
 .btn-opcao-admin:hover {
     background-color: #821515;
 }
+
+.cad-policial-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.cad-policial-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+.cad-policial-card {
+    max-width: 650px;
+    width: 100%;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.cad-policial-title {
+    font-weight: 700;
+    color: #212529;
+    text-align: center;
+    margin: 0 0 4px 0;
+}
+
+.cad-policial-subtitle {
+    color: #6c757d;
+    text-align: center;
+    margin: 0 0 24px 0;
+}
+
+.cad-policial-group {
+    margin-bottom: 16px;
+}
+
+.cad-policial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.cad-policial-label {
+    display: block;
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.cad-policial-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.cad-policial-input:focus {
+    outline: none;
+    border-color: #A31D1D;
+    box-shadow: 0 0 0 0.2rem rgba(163, 29, 29, 0.25);
+}
+
+.cad-policial-hint {
+    color: #6c757d;
+    font-size: 0.82rem;
+    margin-top: 4px;
+}
+
+.btn-cad-policial {
+    width: 100%;
+    margin-top: 12px;
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-cad-policial:hover {
+    background-color: #821515;
+}
+
+@media (max-width: 768px) {
+    .cad-policial-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.param-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.param-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+}
+
+.param-card {
+    max-width: 950px;
+    width: 100%;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.param-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.param-title {
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+}
+
+.param-subtitle {
+    color: #6c757d;
+    margin: 0 0 24px 0;
+}
+
+.btn-param-add {
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.btn-param-add:hover {
+    background-color: #821515;
+}
+
+.param-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 20px;
+}
+
+.param-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    color: #475569;
+    font-weight: 600;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+}
+
+.param-tab.active {
+    color: #A31D1D;
+    font-weight: 700;
+    background-color: #ffffff;
+    border-color: #dee2e6;
+    margin-bottom: -1px;
+}
+
+.param-table-wrap {
+    overflow-x: auto;
+}
+
+.param-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #dee2e6;
+}
+
+.param-table th,
+.param-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.param-table th {
+    background-color: #f1f3f5;
+    color: #333333;
+    font-weight: 600;
+}
+
+.param-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.col-id {
+    width: 100px;
+    font-weight: 600;
+}
+
+.param-empty {
+    text-align: center;
+    padding: 24px 12px;
+    color: #6c757d;
+}
+
+.param-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.param-modal {
+    max-width: 480px;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.param-modal-header {
+    background-color: #A31D1D;
+    color: #ffffff;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.param-modal-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.param-modal-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.param-modal-body {
+    padding: 20px;
+}
+
+.param-group {
+    margin-bottom: 16px;
+}
+
+.param-label {
+    display: block;
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.param-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.param-input:focus {
+    outline: none;
+    border-color: #A31D1D;
+    box-shadow: 0 0 0 0.2rem rgba(163, 29, 29, 0.25);
+}
+
+.param-modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-param-cancelar {
+    background-color: #6c757d;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-param-salvar {
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-param-salvar:hover {
+    background-color: #821515;
+}
+
+.perfis-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.perfis-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+}
+
+.perfis-card {
+    max-width: 1100px;
+    width: 100%;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.perfis-title {
+    font-weight: 700;
+    color: #212529;
+    text-align: center;
+    margin: 0 0 4px 0;
+}
+
+.perfis-subtitle {
+    color: #6c757d;
+    text-align: center;
+    margin: 0 0 24px 0;
+}
+
+.perfis-filtros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    background-color: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    margin-bottom: 24px;
+    align-items: end;
+}
+
+.perfis-filtro-label {
+    display: block;
+    color: #495057;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.perfis-filtro-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.perfis-filtro-input:focus {
+    outline: none;
+    border-color: #A31D1D;
+    box-shadow: 0 0 0 0.2rem rgba(163, 29, 29, 0.25);
+}
+
+.btn-perfis-filtrar {
+    width: 100%;
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.btn-perfis-filtrar:hover {
+    background-color: #821515;
+}
+
+.perfis-table-wrap {
+    overflow-x: auto;
+}
+
+.perfis-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #dee2e6;
+}
+
+.perfis-table th,
+.perfis-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #dee2e6;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.perfis-table th {
+    background-color: #f1f3f5;
+    color: #333333;
+    font-weight: 600;
+}
+
+.perfis-row {
+    cursor: pointer;
+}
+
+.perfis-row:hover {
+    background-color: #f1f3f5;
+}
+
+.col-matricula {
+    font-weight: 600;
+}
+
+.col-acoes {
+    text-align: center;
+}
+
+.btn-ver-perfil {
+    background-color: transparent;
+    color: #A31D1D;
+    border: 1px solid #A31D1D;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-ver-perfil:hover {
+    background-color: #A31D1D;
+    color: #ffffff;
+}
+
+.perfis-empty {
+    text-align: center;
+    padding: 24px 12px;
+    color: #6c757d;
+}
+
+@media (max-width: 768px) {
+    .perfis-filtros {
+        grid-template-columns: 1fr;
+    }
+}
+
+.upd-policial-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.upd-policial-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+}
+
+.upd-policial-card {
+    max-width: 950px;
+    width: 100%;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.upd-policial-title {
+    font-weight: 700;
+    color: #212529;
+    text-align: center;
+    margin: 0 0 4px 0;
+}
+
+.upd-policial-subtitle {
+    color: #6c757d;
+    text-align: center;
+    margin: 0 0 24px 0;
+}
+
+.profile-header-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.profile-header-content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background-color: #cbd5e1;
+    color: #334155;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    border: 3px solid #A31D1D;
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-name {
+    font-weight: 700;
+    color: #212529;
+    margin: 0 0 14px 0;
+    font-size: 1.25rem;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.info-label {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.info-value {
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.upd-policial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.upd-policial-group {
+    margin-bottom: 16px;
+}
+
+.upd-policial-label {
+    display: block;
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.upd-policial-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.upd-policial-input:focus {
+    outline: none;
+    border-color: #A31D1D;
+    box-shadow: 0 0 0 0.2rem rgba(163, 29, 29, 0.25);
+}
+
+.upd-policial-hint {
+    color: #6c757d;
+    font-size: 0.82rem;
+    margin-top: 4px;
+}
+
+.btn-upd-policial {
+    width: 100%;
+    margin-top: 10px;
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-upd-policial:hover {
+    background-color: #821515;
+}
+
+.upd-policial-loading {
+    color: #6c757d;
+    text-align: center;
+    padding: 16px 0;
+}
+
+@media (max-width: 768px) {
+    .profile-header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-info-grid,
+    .upd-policial-grid {
+        grid-template-columns: 1fr;
+    }
+}

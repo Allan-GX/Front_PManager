@@ -10,11 +10,16 @@ import EditarOcorrencia from './components/EdicaoOcorrencia/EditarOcorrencia'
 import VerFichaCriminal from './components/FichaCriminal/VerFichaCriminal'
 import JustificarFalta from './components/Faltas/JustificarFalta'
 import OpcoesAdmin from './components/OpcoesAdmin/OpcoesAdmin'
+import CadastrarPolicial from './components/OpcoesAdmin/CadastrarPolicial'
+import EditarParametros from './components/OpcoesAdmin/EditarParametros'
+import ListarPerfis from './components/OpcoesAdmin/ListarPerfis'
+import AtualizarPolicial from './components/OpcoesAdmin/AtualizarPolicial'
 
 function App() {
     const [tela, setTela] = useState('login');
     const [usuario, setUsuario] = useState(null);
     const [ocorrenciaId, setOcorrenciaId] = useState(null);
+    const [perfilId, setPerfilId] = useState(null);
     const [fichaCpf, setFichaCpf] = useState(null);
 
     const handleLoginSuccess = (dadosUsuario) => {
@@ -122,6 +127,37 @@ function App() {
                 <OpcoesAdmin
                     onVoltar={voltarParaInicio}
                     onSelecionarOpcao={setTela}
+                />
+            )}
+
+            {tela === 'cad-policial' && (
+                <CadastrarPolicial
+                    onVoltar={() => setTela('hub-admin')}
+                    onCadastrado={() => setTela('hub-admin')}
+                />
+            )}
+
+            {tela === 'editar-parametros' && (
+                <EditarParametros
+                    onVoltar={() => setTela('hub-admin')}
+                />
+            )}
+
+            {tela === 'ver-perfis' && (
+                <ListarPerfis
+                    onVoltar={() => setTela('hub-admin')}
+                    onVerPerfil={(id) => {
+                        setPerfilId(id);
+                        setTela('upd-policial');
+                    }}
+                />
+            )}
+
+            {tela === 'upd-policial' && (
+                <AtualizarPolicial
+                    perfilId={perfilId}
+                    onVoltar={() => setTela('ver-perfis')}
+                    onSalvo={() => setTela('ver-perfis')}
                 />
             )}
         </>
