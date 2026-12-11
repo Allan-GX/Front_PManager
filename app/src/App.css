@@ -1135,3 +1135,225 @@ body {
         padding: 20px;
     }
 }
+
+.falta-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.falta-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+.falta-card {
+    max-width: 650px;
+    width: 100%;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.falta-title {
+    font-weight: 700;
+    color: #212529;
+    text-align: center;
+    margin: 0 0 4px 0;
+}
+
+.falta-subtitle {
+    color: #6c757d;
+    text-align: center;
+    margin: 0 0 24px 0;
+}
+
+.falta-alerta {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+    border-radius: 6px;
+    padding: 10px 14px;
+    text-align: center;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.periodo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.falta-label {
+    display: block;
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.falta-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.falta-input:focus {
+    outline: none;
+    border-color: #A31D1D;
+    box-shadow: 0 0 0 0.2rem rgba(163, 29, 29, 0.25);
+}
+
+.upload-dropzone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.upload-dropzone:hover {
+    border-color: #A31D1D;
+    background-color: #fff5f5;
+}
+
+.upload-dropzone-selecionado {
+    border-color: #28a745;
+    background-color: #f1f8f5;
+}
+
+.upload-dropzone input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-subtext {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+.upload-subtext-ok {
+    color: #212529;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.btn-custom-red {
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-custom-red:hover {
+    background-color: #821515;
+}
+
+.btn-upload-ok {
+    background-color: #28a745;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-enviar-falta {
+    width: 100%;
+    margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+    .periodo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.falta-alerta-sucesso {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.falta-alerta-erro {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+.opcoes-admin-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.opcoes-admin-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+.opcoes-admin-card {
+    max-width: 500px;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+.opcoes-admin-title {
+    font-weight: 700;
+    color: #212529;
+    margin: 0 0 6px 0;
+}
+
+.opcoes-admin-subtitle {
+    color: #6c757d;
+    margin: 0 0 24px 0;
+}
+
+.opcoes-admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.btn-opcao-admin {
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.btn-opcao-admin:hover {
+    background-color: #821515;
+}

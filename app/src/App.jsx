@@ -8,6 +8,8 @@ import ListarOcorrencias from './components/ListaOcorrencias/ListarOcorrencias'
 import ListarFichas from './components/ListaFichas/ListarFichas'
 import EditarOcorrencia from './components/EdicaoOcorrencia/EditarOcorrencia'
 import VerFichaCriminal from './components/FichaCriminal/VerFichaCriminal'
+import JustificarFalta from './components/Faltas/JustificarFalta'
+import OpcoesAdmin from './components/OpcoesAdmin/OpcoesAdmin'
 
 function App() {
     const [tela, setTela] = useState('login');
@@ -106,6 +108,20 @@ function App() {
                     fichaCpf={fichaCpf}
                     onVoltar={() => setTela('fichas-criminais')}
                     onVerOcorrencia={AbrirOcorrencia}
+                />
+            )}
+
+            {tela === 'justificar-falta' && (
+                <JustificarFalta
+                    onVoltar={voltarParaInicio}
+                    onEnviado={voltarParaInicio}
+                />
+            )}
+
+            {tela === 'hub-admin' && (
+                <OpcoesAdmin
+                    onVoltar={voltarParaInicio}
+                    onSelecionarOpcao={setTela}
                 />
             )}
         </>
