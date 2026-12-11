@@ -4,6 +4,7 @@ import axios from 'axios';
 const LoginForm = ({ onLoginSuccess }) => {
     const [cpf, setCpf] = useState('');
     const [senha, setSenha] = useState('');
+    const [erro, setErro] = useState('');
 
     const aplicarMascaraCPF = (valor) => {
         let v = valor.replace(/\D/g, '');
@@ -18,26 +19,45 @@ const LoginForm = ({ onLoginSuccess }) => {
 
     const fazerLogin = async (e) => {
         e.preventDefault();
+        setErro('');
 
-        const requestAPI = await axios.post(
-            'http://localhost:5000/api/login',
-            {
-                cpf: cpf,
-                senha: senha
-            },
-            { withCredentials: true }
-        );
+        try {
+            const requestAPI = await axios.post(
+                'http://localhost:5000/api/login',
+                {
+                    cpf: cpf,
+                    senha: senha
+                },
+                { withCredentials: true }
+            );
 
-        setCpf('');
-        setSenha('');
+            if (requestAPI.data && requestAPI.data.sucesso === false) {
+                setErro(requestAPI.data.mensagem || 'CPF ou senha inválidos.');
+                setSenha('');
+                return;
+            }
 
-        if (onLoginSuccess) {
-            onLoginSuccess(requestAPI.data);
+            setCpf('');
+            setSenha('');
+
+            if (onLoginSuccess) {
+                onLoginSuccess(requestAPI.data);
+            }
+        } catch (error) {
+            const mensagemBackend = error.response && error.response.data && error.response.data.mensagem;
+            setErro(mensagemBackend || 'CPF ou senha inválidos.');
+            setSenha('');
         }
     };
 
     return (
         <form className="login-form" onSubmit={fazerLogin}>
+            {erro && (
+                <div className="login-erro">
+                    {erro}
+                </div>
+            )}
+
             <div className="form-group">
                 <label htmlFor="cpf" className="form-label">CPF</label>
                 <input

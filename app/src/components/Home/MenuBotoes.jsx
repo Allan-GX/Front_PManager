@@ -17,7 +17,7 @@ const MenuBotoes = ({ onSelecionarOpcao, isAdmin }) => {
             <button
                 type="button"
                 className="btn-menu-option"
-                onClick={() => handleClick('ocorrencias')}
+                onClick={() => handleClick('ver-ocorrencias')}
             >
                 Ver Ocorrências
             </button>

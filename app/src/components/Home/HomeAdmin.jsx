@@ -3,7 +3,7 @@ import MenuBotoes from '../Home/MenuBotoes';
 
 const HomeAdmin = ({ onLogout, onSelecionarOpcao }) => {
     const desconectar = async () => {
-        await axios.post('http://127.0.0.1:5000/logout', {}, { withCredentials: true });
+        await axios.post('http://127.0.0.1:5000/api/logout', {}, { withCredentials: true });
 
         if (onLogout) {
             onLogout();
