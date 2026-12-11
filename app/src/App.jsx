@@ -5,11 +5,13 @@ import Home from './components/Home/Home'
 import HomeAdmin from './components/Home/HomeAdmin'
 import CadastrarOcorrencia from './components/CadastroOcorrecia/CadastrarOcorrencia'
 import ListarOcorrencias from './components/ListaOcorrencias/ListarOcorrencias'
+import ListarFichas from './components/ListaFichas/ListarFichas'
 
 function App() {
     const [tela, setTela] = useState('login');
     const [usuario, setUsuario] = useState(null);
     const [ocorrenciaId, setOcorrenciaId] = useState(null);
+    const [fichaCpf, setFichaCpf] = useState(null);
 
     const handleLoginSuccess = (dadosUsuario) => {
         setUsuario(dadosUsuario.user);
@@ -37,6 +39,11 @@ function App() {
     const AbrirOcorrencia = (id) => {
         setOcorrenciaId(id);
         setTela('editar-ocorrencia')
+    }
+
+    const AbrirFicha = (cpf) => {
+        setFichaCpf(cpf);
+        setTela('ver-ficha')
     }
 
 
@@ -81,6 +88,20 @@ function App() {
                 <EditarOcorrencia
                     ocorrenciaId={ocorrenciaId}
                     onVoltar={() => setTela('ver-ocorrencias')}
+                />
+            )}
+
+            {tela === 'fichas-criminais' && (
+                <ListarFichas
+                    onVoltar={voltarParaInicio}
+                    onVerFicha={AbrirFicha}
+                />
+            )}
+
+            {tela === 'ver-ficha' && (
+                <VerFicha
+                    fichaCpf={fichaCpf}
+                    onVoltar={() => setTela('fichas-criminais')}
                 />
             )}
         </>
