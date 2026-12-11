@@ -10,6 +10,7 @@ import EditarOcorrencia from './components/EdicaoOcorrencia/EditarOcorrencia'
 import VerFichaCriminal from './components/FichaCriminal/VerFichaCriminal'
 import JustificarFalta from './components/Faltas/JustificarFalta'
 import OpcoesAdmin from './components/OpcoesAdmin/OpcoesAdmin'
+import CadastrarPolicial from './components/OpcoesAdmin/CadastrarPolicial'
 
 function App() {
     const [tela, setTela] = useState('login');
@@ -122,6 +123,13 @@ function App() {
                 <OpcoesAdmin
                     onVoltar={voltarParaInicio}
                     onSelecionarOpcao={setTela}
+                />
+            )}
+
+            {tela === 'cad-policial' && (
+                <CadastrarPolicial
+                    onVoltar={() => setTela('hub-admin')}
+                    onCadastrado={() => setTela('hub-admin')}
                 />
             )}
         </>

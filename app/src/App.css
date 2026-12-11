@@ -1357,3 +1357,102 @@ body {
 .btn-opcao-admin:hover {
     background-color: #821515;
 }
+
+.cad-policial-page {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.cad-policial-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+.cad-policial-card {
+    max-width: 650px;
+    width: 100%;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.cad-policial-title {
+    font-weight: 700;
+    color: #212529;
+    text-align: center;
+    margin: 0 0 4px 0;
+}
+
+.cad-policial-subtitle {
+    color: #6c757d;
+    text-align: center;
+    margin: 0 0 24px 0;
+}
+
+.cad-policial-group {
+    margin-bottom: 16px;
+}
+
+.cad-policial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.cad-policial-label {
+    display: block;
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.cad-policial-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.cad-policial-input:focus {
+    outline: none;
+    border-color: #A31D1D;
+    box-shadow: 0 0 0 0.2rem rgba(163, 29, 29, 0.25);
+}
+
+.cad-policial-hint {
+    color: #6c757d;
+    font-size: 0.82rem;
+    margin-top: 4px;
+}
+
+.btn-cad-policial {
+    width: 100%;
+    margin-top: 12px;
+    background-color: #A31D1D;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-cad-policial:hover {
+    background-color: #821515;
+}
+
+@media (max-width: 768px) {
+    .cad-policial-grid {
+        grid-template-columns: 1fr;
+    }
+}
