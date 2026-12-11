@@ -30,8 +30,10 @@ const ListarPerfis = ({ onVoltar, onVerPerfil }) => {
             withCredentials: true
         });
 
-    setPoliciais(requestAPI.data.policiais || []);
-};
+        setPoliciais(requestAPI.data.policiais || []);
+    };
+
+
 
     useEffect(() => {
         buscarPerfis();

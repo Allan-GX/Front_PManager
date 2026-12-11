@@ -13,6 +13,12 @@ const ListarFichas = ({ onVoltar, onVerFicha }) => {
         return `${dia}/${mes}/${ano}`;
     };
 
+    const formatarCPF = (cpf) => {
+        if (!cpf) return '';
+        const v = String(cpf).replace(/\D/g, '').slice(0, 11);
+        return v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+    };
+
     const buscarFichas = async (filtros = {}) => {
         const requestAPI = await axios.get('http://localhost:5000/api/list_fichas', {
             params: filtros,
@@ -65,7 +71,7 @@ const ListarFichas = ({ onVoltar, onVerFicha }) => {
                                             onClick={() => onVerFicha && onVerFicha(ind.cpf)}
                                         >
                                             <td className="fw-semibold">{ind.nome}</td>
-                                            <td>{ind.cpf}</td>
+                                            <td>{formatarCPF(ind.cpf)}</td>
                                             <td>{formatarData(ind.data_nascimento)}</td>
                                             <td
                                                 className="text-center"

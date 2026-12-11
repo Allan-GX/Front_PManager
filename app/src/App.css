@@ -2012,3 +2012,23 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+.login-erro {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.linha-clicavel {
+    cursor: pointer;
+}
+
+.linha-clicavel:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
